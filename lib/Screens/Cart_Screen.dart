@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_e_commerce_app/Providers/Cart_Provider.dart';
 import 'package:provider/provider.dart';
 
@@ -20,7 +19,9 @@ class CartScreen extends StatelessWidget {
         builder: (context, value, child) {
           if (value.cartModel == null) {
             value.GetCartData();
-            return CircularProgressIndicator(color: Colors.blueAccent);
+            return Center(
+              child: CircularProgressIndicator(color: Colors.blueAccent),
+            );
           }
 
           if (value.cartModel!.data.isEmpty) {
@@ -94,6 +95,9 @@ class CartScreen extends StatelessWidget {
                     ),
                     leading: Image.network(
                       product["image"],
+                      width: 65,
+                      height: 65,
+                      fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return Icon(Icons.image_not_supported_outlined);
                       },

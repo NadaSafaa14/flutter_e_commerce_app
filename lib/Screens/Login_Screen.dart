@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_e_commerce_app/Providers/Auth_Provider.dart';
+import 'package:flutter_e_commerce_app/Providers/Cart_Provider.dart';
 import 'package:flutter_e_commerce_app/Screens/Home_Screen.dart';
 import 'package:flutter_e_commerce_app/Screens/Register_Screen.dart';
 import 'package:flutter_e_commerce_app/Widgets/Custom_Text_Form_Field.dart';
@@ -93,6 +94,11 @@ class LoginScreen extends StatelessWidget {
                             );
 
                             if (authProvider.loginModel!.status == true) {
+                              await Provider.of<CartProvider>(
+                                context,
+                                listen: false,
+                              ).GetCartData();
+                              
                               Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(

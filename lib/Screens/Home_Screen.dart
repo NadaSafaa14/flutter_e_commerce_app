@@ -6,6 +6,7 @@ import 'package:flutter_e_commerce_app/Providers/Cart_Provider.dart';
 import 'package:flutter_e_commerce_app/Providers/Shopping_Provider.dart';
 import 'package:flutter_e_commerce_app/Screens/Cart_Screen.dart';
 import 'package:flutter_e_commerce_app/Screens/Details_Screen.dart';
+import 'package:flutter_e_commerce_app/Screens/Search_Screen.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -20,6 +21,15 @@ class HomeScreen extends StatelessWidget {
         centerTitle: true,
         backgroundColor: Colors.blueAccent,
         foregroundColor: Colors.white,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => SearchScreen()),
+            );
+          },
+          icon: Icon(Icons.search_rounded),
+        ),
         actions: [
           IconButton(
             onPressed: () {
@@ -54,7 +64,6 @@ class HomeScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 final product = value.shoppingModel!.data[index];
                 final cartProvider = Provider.of<CartProvider>(context);
-                cartProvider.GetCartData();
                 final isAdded =
                     cartProvider.cartModel?.data.any(
                       (x) => x["productId"] == product["id"],
@@ -65,7 +74,9 @@ class HomeScreen extends StatelessWidget {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => DetailsScreen(product: product,)),
+                      MaterialPageRoute(
+                        builder: (context) => DetailsScreen(product: product),
+                      ),
                     );
                   },
                   child: Card(
