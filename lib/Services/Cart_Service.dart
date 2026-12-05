@@ -12,21 +12,6 @@ class CartService {
     return Options(headers: {"Authorization": "Bearer $token"});
   }
 
-  // static GetCart() async {
-  //   try {
-  //     Response response = await dio.get(
-  //       "${ApiConstants.baseURL}/Cart",
-  //       options: GetOptions(),
-  //     );
-
-  //     return CartModel.FromJSON(response.data);
-  //   } on DioException catch (e) {
-  //     throw Exception(e);
-  //   } catch (e) {
-  //     throw Exception(e);
-  //   }
-  // }
-
   static GetCart() async {
     try {
       Response response = await dio.get(
@@ -34,17 +19,32 @@ class CartService {
         options: GetOptions(),
       );
 
-      print("STATUS: ${response.statusCode}");
-      print("DATA: ${response.data}");
-
       return CartModel.FromJSON(response.data);
     } on DioException catch (e) {
-      print("ERROR TYPE: ${e.type}");
-      print("ERROR MESSAGE: ${e.message}");
-      print("ERROR RESPONSE: ${e.response?.data}");
-      rethrow;
+      throw Exception(e);
+    } catch (e) {
+      throw Exception(e);
     }
   }
+
+  // static GetCart() async {
+  //   try {
+  //     Response response = await dio.get(
+  //       "${ApiConstants.baseURL}/Cart",
+  //       options: GetOptions(),
+  //     );
+
+  //     print("STATUS: ${response.statusCode}");
+  //     print("DATA: ${response.data}");
+
+  //     return CartModel.FromJSON(response.data);
+  //   } on DioException catch (e) {
+  //     print("ERROR TYPE: ${e.type}");
+  //     print("ERROR MESSAGE: ${e.message}");
+  //     print("ERROR RESPONSE: ${e.response?.data}");
+  //     rethrow;
+  //   }
+  // }
 
   static AddToCart({required num productId, required num quantity}) async {
     try {
